@@ -1,5 +1,39 @@
-# LTC-X | CPU inference and stability
+# LTC-X CPU evaluation subset
 
-I built a C++ liquid time-constant network variant using factorized time constants and a semi-implicit update. In an archived pinned-core Intel i5-1335U test, at 1,024 neurons with standard tanh, the measured time per step fell from **479.597 μs to 361.434 μs** (24.6% lower). The rational-tanh variant was slower than its matched rational baseline.
+Runnable C++ research code for a factorized liquid time-constant model, with
+synthetic correctness checks. **Source available for local noncommercial
+evaluation, not OSI open source.**
 
-Separate archive checks recorded 90.70% sequential MNIST accuracy for both baseline and LTC-X on 10,000 examples. Four configurations completed 100,000 steps without nonfinite values or guard violations at the tested size and seed. These are historical tests, not a general stability guarantee or a measured ARM speedup. Source and original receipts are not included.
+## Build and test
+Requires an x86-64 CPU supporting AVX2 and FMA, a C++17 compiler, and a POSIX shell.
+The provided build intentionally does not enable OpenMP or the optional rational
+activation approximation.
+
+    sh run_tests.sh
+
+No network access, model downloads, or datasets are used. Binaries and generated
+test logs stay in the local build directory and are not release inputs.
+
+## Included
+- Semi-implicit LTC-X update and an explicit-Euler reference baseline.
+- Aligned storage, numerical guards, and three source test programs.
+- Small portability/logging/test-isolation patches, recorded in RELEASE-PATCHES.diff.
+
+The baseline and LTC-X use **different integration dynamics**. Their timings must
+not be represented as an equivalent-output algorithm speedup. This source release
+makes no new throughput or model-accuracy claim. Historical CPU results are not
+freshly reproduced by these tests.
+
+## Important limitations
+This is a single-thread research prototype, not a production library. No
+thread-safety, arbitrary-shape/input validation, ARM portability, full stability
+proof, INT8 parity, training result, or classification accuracy is established.
+Callers must supply valid indices, buffers, dimensions, positive timestep, and
+appropriate parameters. Guard counters/logger are global; enabling OpenMP or
+concurrent model calls is outside this release's tested scope. Optional rational
+activation code is present historically but not enabled or validated here.
+Finite synthetic test trajectories do not prove general dynamical stability.
+
+## Rights
+See LICENSE and NOTICE.md. Hosting-platform agreements can independently grant
+rights that this license does not revoke.

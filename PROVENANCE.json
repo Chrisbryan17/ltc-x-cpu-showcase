@@ -1,0 +1,93 @@
+{
+  "portfolio_ids": [
+    "P-063",
+    "P-064",
+    "P-065"
+  ],
+  "source_repository": "Chrisbryan17/LTC-X",
+  "source_commit": "9fa17ef2bcdd485580fcb2eb090a469d3b52cd7f",
+  "candidate_public_repository": "Chrisbryan17/ltc-x-cpu-showcase",
+  "files": [
+    {
+      "path": "ltc_x/core/ltc_x.cpp",
+      "source_git_blob_sha": "10177936c85a17368846d2a1eacc250d3276a0a1",
+      "source_sha256": "d37cff3b1c1b16d86dc69bdc986d524619c5cb042e19bdf7fd4a414a5d142322",
+      "release_sha256": "d37cff3b1c1b16d86dc69bdc986d524619c5cb042e19bdf7fd4a414a5d142322",
+      "modified": false
+    },
+    {
+      "path": "ltc_x/core/ltc_x.hpp",
+      "source_git_blob_sha": "e402768f5be6ee410f2404485865f3004a9349a7",
+      "source_sha256": "0afef413e33caa77f9e8dcf83f5861b0683dda1044187451c83f01b9e9349636",
+      "release_sha256": "0afef413e33caa77f9e8dcf83f5861b0683dda1044187451c83f01b9e9349636",
+      "modified": false
+    },
+    {
+      "path": "ltc_x/core/ltc_baseline.cpp",
+      "source_git_blob_sha": "08fcfa55bf755cb02fc798324cf0d8cfdd625664",
+      "source_sha256": "19bac651488ab14a6275d896bcf51314763be2f60e58f1273c49be27f5727703",
+      "release_sha256": "19bac651488ab14a6275d896bcf51314763be2f60e58f1273c49be27f5727703",
+      "modified": false
+    },
+    {
+      "path": "ltc_x/core/ltc_baseline.hpp",
+      "source_git_blob_sha": "4ab214dff47da3afab55b3be6c4dc9a2d56bc694",
+      "source_sha256": "fba2e72f805a47dc17232067cd5f0a06c96e98a40868a29db298b6faac00c222",
+      "release_sha256": "fba2e72f805a47dc17232067cd5f0a06c96e98a40868a29db298b6faac00c222",
+      "modified": false
+    },
+    {
+      "path": "ltc_x/core/guards.cpp",
+      "source_git_blob_sha": "e0153cc0b01210c82775dde5500ea447d48fe0c5",
+      "source_sha256": "8f6a2ba9c233cc107fc7ac2409af4886130a8aabc28402f7f87e51c12e6d923f",
+      "release_sha256": "b5953931be04001a5c533f4d3475564cbda7d715cc6c90bc178b31f2558c99e7",
+      "modified": true
+    },
+    {
+      "path": "ltc_x/core/guards.hpp",
+      "source_git_blob_sha": "af2648471e219ae09965ef34e8834d88517a9e3e",
+      "source_sha256": "d28eca0796810d109c6ed4a6fcb6d54b9133c0ca8bf20d65c9b0cb9613f017bd",
+      "release_sha256": "d28eca0796810d109c6ed4a6fcb6d54b9133c0ca8bf20d65c9b0cb9613f017bd",
+      "modified": false
+    },
+    {
+      "path": "ltc_x/utils/aligned_allocator.hpp",
+      "source_git_blob_sha": "76576d824e8f8d70cf778457d4a03c75ff894390",
+      "source_sha256": "fac80d158bb9c1e389891524f7065c5afcb6aaa1c21e5d80d33f40061422eb3a",
+      "release_sha256": "95793559a5c0273698f5366222f35f8071878d6ab3e953f17d75bc06c1d3c190",
+      "modified": true
+    },
+    {
+      "path": "ltc_x/core/test_baseline.cpp",
+      "source_git_blob_sha": "cde02fc6af0fa71222cbf293dcf63b2921e0cc14",
+      "source_sha256": "c8f10f2e6901b26c78d9951af6fbeac8912e48f615c1338b5dcd8307807f2728",
+      "release_sha256": "c8f10f2e6901b26c78d9951af6fbeac8912e48f615c1338b5dcd8307807f2728",
+      "modified": false
+    },
+    {
+      "path": "ltc_x/core/test_guards.cpp",
+      "source_git_blob_sha": "8c8c080c4866e62ac5d8e8c54ad810cab23131e0",
+      "source_sha256": "ed9406c4ee180e072d52800203ddf75abeb585fb154e8e80d824f85c979e3920",
+      "release_sha256": "aced5d8d1b7f9493d4aa390365bf7ed2151b83b486cf3e3d9f8f707b4505b60b",
+      "modified": true
+    },
+    {
+      "path": "ltc_x/core/test_ltc_x.cpp",
+      "source_git_blob_sha": "1545bb58b894721a895c838598ff6f3416b4e3cd",
+      "source_sha256": "d3382287af0a84fc2b4e9a64ff7c83906f933a92947a45beb3957cbbe162c0ad",
+      "release_sha256": "d3382287af0a84fc2b4e9a64ff7c83906f933a92947a45beb3957cbbe162c0ad",
+      "modified": false
+    }
+  ],
+  "patches": "RELEASE-PATCHES.diff",
+  "validation_scope": "three source test executables; single-thread std::tanh; synthetic inputs only",
+  "excluded": [
+    "datasets",
+    "MNIST",
+    "weights",
+    "binaries",
+    "original history",
+    "estimated-baseline audit scripts"
+  ],
+  "status": "Selected source snapshot; technical verification is limited to the documented tests."
+}
