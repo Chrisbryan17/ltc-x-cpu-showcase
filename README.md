@@ -37,3 +37,6 @@ Finite synthetic test trajectories do not prove general dynamical stability.
 ## Rights
 See LICENSE and NOTICE.md. Hosting-platform agreements can independently grant
 rights that this license does not revoke.
+
+## Additional INT8 experiment
+The independent [INT8 experiment](int8_experiment/README.md) exports an original row-wise quantization branch with small synthetic error tests. It has its own build and boundaries; this does not turn the base release into a verified ARM port or establish general INT8 parity.

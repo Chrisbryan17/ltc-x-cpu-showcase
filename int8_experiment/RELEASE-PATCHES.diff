@@ -1,0 +1,113 @@
+--- original/ltc_x/core/ltc_x.cpp
++++ release/ltc_x/core/ltc_x.cpp
+@@ -5,7 +5,6 @@
+ #include <stdexcept>
+ #include <string>
+ #include <immintrin.h>
+-#include <fstream>
+ #include <iostream>
+ 
+ #if defined(_OPENMP)
+@@ -96,6 +95,8 @@
+ #else
+     use_rational_tanh = false;
+ #endif
++    if (num_neurons == 0 || num_neurons > 4096 || num_inputs == 0 || num_inputs > 4096 || !std::isfinite(dt) || dt <= 0)
++        throw std::invalid_argument("Evaluation dimensions must be 1..4096; dt must be positive and finite");
+     x.assign(num_neurons, 0.0f);
+     tau0.assign(num_neurons, 1.0f); 
+     alpha.assign(num_neurons, 0.0f);
+@@ -115,27 +116,6 @@
+ }
+ 
+ #ifdef USE_INT8_QUANT
+-struct QuantHeader {
+-    char magic[8];
+-    uint32_t version;
+-    uint32_t N;
+-    uint32_t M;
+-};
+-
+-void LTC_X::load_quantized_weights(const std::string& path) {
+-    std::ifstream f(path, std::ios::binary);
+-    if (!f) throw std::runtime_error("LTC_X: Could not open quantized weights file");
+-    QuantHeader header;
+-    f.read((char*)&header, sizeof(header));
+-    if (std::string(header.magic, 8) != "LTCXQW01") throw std::runtime_error("LTC_X: Invalid quantized weight header");
+-    if (header.version != 1) throw std::runtime_error("LTC_X: Unsupported quantized weight version");
+-    if (header.N != num_neurons || header.M != num_inputs) throw std::runtime_error("LTC_X: Dimension mismatch");
+-    f.read((char*)W_q.data(), num_neurons * num_neurons * sizeof(int8_t));
+-    f.read((char*)U_q.data(), num_neurons * num_inputs * sizeof(int8_t));
+-    f.read((char*)scale_W.data(), num_neurons * sizeof(float));
+-    f.read((char*)scale_U.data(), num_neurons * sizeof(float));
+-}
+-
+ void LTC_X::quantize_current_weights() {
+     for (uint32_t i = 0; i < num_neurons; ++i) {
+         float max_abs = 0.0f;
+--- original/ltc_x/core/ltc_x.hpp
++++ release/ltc_x/core/ltc_x.hpp
+@@ -51,11 +51,6 @@
+     void set_input_weight(uint32_t i, uint32_t k, float val) { U[i * num_inputs + k] = val; }
+ 
+ #ifdef USE_INT8_QUANT
+-    /**
+-     * @brief Loads quantized weights from a file following US-001 binary format.
+-     */
+-    void load_quantized_weights(const std::string& path);
+-
+     /**
+      * @brief Quantizes current float weights into internal int8 buffers.
+      * US-001: Deterministic row-wise quantization.
+--- original/ltc_x/core/guards.cpp
++++ release/ltc_x/core/guards.cpp
+@@ -52,7 +52,10 @@
+         fprintf(stderr, "[STABILITY %s] %s", mode_str, buffer);
+         fflush(stderr);
+         if (g_log_stream && g_log_stream->is_open()) {
+-            g_log_stream->write(buffer, len);
++            // snprintf reports the untruncated length; do not read past buffer.
++            const int stored_len = len < static_cast<int>(sizeof(buffer))
++                ? len : static_cast<int>(sizeof(buffer)) - 1;
++            g_log_stream->write(buffer, stored_len);
+             g_log_stream->flush();
+         }
+     }
+--- original/ltc_x/utils/aligned_allocator.hpp
++++ release/ltc_x/utils/aligned_allocator.hpp
+@@ -3,6 +3,7 @@
+ #include <cstddef>
+ #include <cstdlib>
+ #include <malloc.h>
++// Release portability patch: Windows aligned allocation or POSIX equivalent.
+ #include <new>
+ 
+ namespace ltc_x {
+@@ -30,7 +31,14 @@
+             throw std::bad_alloc();
+         }
+ 
+-        void* ptr = _aligned_malloc(n * sizeof(T), Alignment);
++        void* ptr = nullptr;
++#ifdef _WIN32
++        ptr = _aligned_malloc(n * sizeof(T), Alignment);
++#else
++        static_assert(Alignment >= alignof(void*) && (Alignment & (Alignment - 1)) == 0,
++                      "Alignment must be a power of two and at least pointer alignment");
++        if (posix_memalign(&ptr, Alignment, n * sizeof(T)) != 0) ptr = nullptr;
++#endif
+         if (!ptr) {
+             throw std::bad_alloc();
+         }
+@@ -39,7 +47,11 @@
+     }
+ 
+     void deallocate(T* p, std::size_t /*n*/) noexcept {
++        #ifdef _WIN32
+         _aligned_free(p);
++#else
++        std::free(p);
++#endif
+     }
+ 
+     template <typename U>
